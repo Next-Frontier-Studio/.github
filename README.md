@@ -3,10 +3,11 @@
 Fichiers par défaut des dépôts de l'organisation : GitHub les applique à tout dépôt de
 l'organisation qui n'a pas le sien.
 
-| Fichier                                                | Rôle                            |
-| ------------------------------------------------------ | ------------------------------- |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)                   | Règles communes pour contribuer |
-| [`pull_request_template.md`](pull_request_template.md) | Modèle de description des PR    |
+| Fichier                                                              | Rôle                            |
+| -------------------------------------------------------------------- | ------------------------------- |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)                                 | Règles communes pour contribuer |
+| [`pull_request_template.md`](pull_request_template.md)               | Modèle de description des PR    |
+| [`.github/ISSUE_TEMPLATE/spec.yml`](.github/ISSUE_TEMPLATE/spec.yml) | Formulaire d'issue « Spec »     |
 
 - **Source unique** : aucun dépôt de l'organisation ne garde de copie de ces fichiers. Une règle qui
   change se change ici.

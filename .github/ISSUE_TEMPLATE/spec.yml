@@ -1,0 +1,104 @@
+name: Spec
+description: Un changement de comportement à développer, avec ses critères d'acceptation.
+title: "<module> : <ce qui change>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le PRD de cette issue est la seule spec du changement : il le guide, puis n'est plus maintenu.
+        Il tient en 40 lignes au plus, hors titres du formulaire et réponses « Sans objet » ; au-delà,
+        le changement se découpe. Définition de « prêt » : `CONTRIBUTING.md` de l'organisation,
+        section « Avant de commencer ».
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte
+      description: Le module et le code concernés, et pourquoi le changement est utile.
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Comportement attendu
+      description: En quelques phrases, du point de vue de la personne qui utilise l'application.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Critères d'acceptation
+      description: |
+        Format EARS, un critère par ligne, numéroté (CA1, CA2…). Chacun est un scénario de test, avec
+        sa donnée et son résultat observable. Au moins un « Si …, alors … » d'erreur ou de refus.
+        Formes : `L'application …` (toujours vrai), `Quand <événement>, l'application …`,
+        `Tant que <état>, …`, `Là où <option>, …`, `Si <condition>, alors …`.
+        Un critère qui prouve une exigence du dépôt la cite : `CA2 (REQ-12) — …`.
+
+        - CA1 — Quand l'utilisateur valide le formulaire, l'application enregistre la demande et affiche sa référence.
+        - CA2 — Tant que la demande est en brouillon, l'application affiche le bouton « Modifier ».
+        - CA3 — Si le montant est négatif, alors l'application refuse la demande et affiche « Montant invalide ».
+      placeholder: "- CA1 — Quand …, l'application …"
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Hors-scope
+      description: Ce que le changement ne couvre pas, même proche, et ce qui doit rester identique.
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Exigences
+      description: >-
+        Les exigences durables du dépôt que le changement met en œuvre (`docs/requirements/`), par
+        leur identifiant. « Aucune » sinon.
+      value: Aucune
+    validations:
+      required: true
+
+  - type: textarea
+    id: mockup
+    attributes:
+      label: Maquette
+      description: Lien ou capture si un écran change, sans donnée réelle. « Sans objet » sinon.
+      value: Sans objet
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dépendances
+      description: Autre issue, décision d'architecture. « Aucune » sinon.
+      value: Aucune
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Questions ouvertes
+      description: >-
+        Ce que le besoin ne tranche pas, une question par ligne. « Aucune. » seul quand il n'en reste
+        pas : tant qu'une question reste, l'issue n'est pas prête.
+      value: Aucune.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Prête
+      description: Une issue qui ne coche pas tout reste possible, mais n'est pas encore prête.
+      options:
+        - label: Aucune question ouverte, et les dépendances sont levées.
+        - label: "Le PRD tient en 40 lignes au plus, hors titres du formulaire et réponses « Sans objet »."
+        - label: Ni secret ni donnée réelle, y compris dans les exemples et les captures.
+          required: true
