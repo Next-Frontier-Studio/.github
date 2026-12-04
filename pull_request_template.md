@@ -19,6 +19,7 @@
 
 ## Vérifications faites
 
+- Critères d'acceptation : <!-- issue « Spec » : une ligne par critère, `CA1` → fichier › test qui le prouve ; « sans objet » sinon -->
 - Tests ajoutés : <!-- fichier › scénario ; « aucun » avec la raison -->
 - Contrôles locaux : <!-- `npm run check` s'il existe, sinon les contrôles du README, et tout ce qui a été joué au-delà : `npm run build`, `docker build`,
      migration appliquée, tests SQL ou de bout en bout. Ce qui n'a pas pu être joué, et pourquoi. -->

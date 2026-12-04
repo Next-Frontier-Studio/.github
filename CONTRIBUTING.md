@@ -8,6 +8,25 @@ commandes, conventions) sont dans son `CLAUDE.md` ; en cas d'écart, le dépôt 
 
 - Un besoin flou se clarifie avant d'écrire du code : qui s'en sert, ce qu'il doit pouvoir faire, et
   comment on saura que ça marche. Le résultat va dans une issue GitHub.
+- Un changement de comportement part d'une issue « Spec » **prête**. Son PRD est la seule spec du
+  changement et n'est plus maintenu après la livraison : le comportement existant se lit dans le code
+  et ses tests. Le formulaire d'issue « Spec » reprend la liste ci-dessous champ par champ : toute
+  modification de l'une s'applique à l'autre. Est prête une issue qui a :
+  - le contexte et le comportement attendu ;
+  - des critères d'acceptation au format EARS, un par ligne, numérotés (CA1, CA2…), chacun un
+    scénario de test avec sa donnée et son résultat observable : `L'application …`,
+    `Quand <événement>, l'application …`, `Tant que <état>, …`, `Là où <option>, …` ou
+    `Si <condition>, alors …`, dont au moins un `Si …, alors …` d'erreur ou de refus ;
+  - le hors-scope, y compris ce qui doit rester identique ;
+  - les exigences durables du dépôt qu'elle met en œuvre, s'il en tient (`docs/requirements/`) :
+    chacune par son identifiant, cité aussi par le critère qui la prouve (`CA2 (REQ-12)`) ;
+  - la maquette si un écran change ;
+  - des dépendances levées et aucune question ouverte ;
+  - un PRD de 40 lignes au plus, hors titres du formulaire et réponses « Sans objet » ; au-delà, le
+    changement se découpe en plusieurs issues ;
+  - ni secret ni donnée réelle, y compris dans les exemples et les captures.
+- Une correction évidente, l'outillage, la CI ou la documentation n'ont pas besoin d'une issue
+  « Spec » : une issue courte, ou « sans issue » dans la PR.
 - Installation locale : voir le README du dépôt. `npm install` installe aussi les hooks pre-commit
   (secretlint, puis formatage, lint, typage et tests liés).
 
@@ -70,8 +89,9 @@ lieu d'être supprimée.
   section ne change pas. « Aucun » si rien ne se voit.
 - **Pourquoi** : le problème à l'origine du changement.
 - **Changements** : ce que fait la PR, et ce qu'elle ne fait pas encore.
-- **Vérifications faites** : les tests ajoutés, les contrôles joués en local (build, image Docker,
-  migration…), ce qui a été joué à la main, où et avec quelles données.
+- **Vérifications faites** : pour une issue « Spec », une ligne par critère d'acceptation avec le test
+  automatisé qui le prouve ; puis les tests ajoutés, les contrôles joués en local (build, image
+  Docker, migration…), ce qui a été joué à la main, où et avec quelles données.
 - **Preuves** : jointes au corps de la PR. Captures avant et après dès qu'un écran change ; sinon la
   preuve finale que ça marche (sortie de commande, extrait de log, réponse d'API), dans un bloc
   `<details>` si elle est longue. Sans donnée réelle ni secret.
