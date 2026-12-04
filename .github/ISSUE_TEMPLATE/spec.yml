@@ -6,8 +6,8 @@ body:
     attributes:
       value: |
         Le PRD de cette issue est la seule spec du changement : il le guide, puis n'est plus maintenu.
-        Il tient en 40 lignes au plus, hors titres du formulaire et réponses « Sans objet » ; au-delà,
-        le changement se découpe. Définition de « prêt » : `CONTRIBUTING.md` de l'organisation,
+        Il tient en 40 lignes au plus, hors titres et cases à cocher du formulaire et réponses
+        « Sans objet » ; au-delà, le changement se découpe. Définition de « prêt » : `CONTRIBUTING.md` de l'organisation,
         section « Avant de commencer ».
 
   - type: textarea
@@ -99,6 +99,6 @@ body:
       description: Une issue qui ne coche pas tout reste possible, mais n'est pas encore prête.
       options:
         - label: Aucune question ouverte, et les dépendances sont levées.
-        - label: "Le PRD tient en 40 lignes au plus, hors titres du formulaire et réponses « Sans objet »."
+        - label: "Le PRD tient en 40 lignes au plus, hors titres et cases à cocher du formulaire et réponses « Sans objet »."
         - label: Ni secret ni donnée réelle, y compris dans les exemples et les captures.
           required: true

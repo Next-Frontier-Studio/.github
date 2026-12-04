@@ -22,8 +22,8 @@ commandes, conventions) sont dans son `CLAUDE.md` ; en cas d'écart, le dépôt 
     chacune par son identifiant, cité aussi par le critère qui la prouve (`CA2 (REQ-12)`) ;
   - la maquette si un écran change ;
   - des dépendances levées et aucune question ouverte ;
-  - un PRD de 40 lignes au plus, hors titres du formulaire et réponses « Sans objet » ; au-delà, le
-    changement se découpe en plusieurs issues ;
+  - un PRD de 40 lignes au plus, hors titres et cases à cocher du formulaire et réponses
+    « Sans objet » ; au-delà, le changement se découpe en plusieurs issues ;
   - ni secret ni donnée réelle, y compris dans les exemples et les captures.
 - Une correction évidente, l'outillage, la CI ou la documentation n'ont pas besoin d'une issue
   « Spec » : une issue courte, ou « sans issue » dans la PR.
