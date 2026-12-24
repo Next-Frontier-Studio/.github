@@ -30,13 +30,15 @@ commandes, conventions) sont dans son `CLAUDE.md` ; en cas d'écart, le dépôt 
 - Installation locale : voir le README du dépôt. `npm install` installe aussi les hooks pre-commit
   (secretlint, puis formatage, lint, typage et tests liés).
 
-## Branches et commits
+## Branches, commits et code
 
 - `main` ne reçoit que des PR : aucun push direct.
 - Une branche courte par changement, préfixée par son type : `feat/recherche-fournisseurs`,
   `fix/connexion-google`, `docs/readme`.
 - Commits au format [Conventional Commits](https://www.conventionalcommits.org/fr/) (`feat:`, `fix:`,
   `chore:`…). La version en dépend.
+- Commentaires de code au strict minimum : seulement une information vitale à la lecture, que le code
+  ne peut pas dire lui-même.
 - L'historique d'une PR poussée ne se réécrit pas : ni `--amend`, ni `--force`. Une correction est un
   nouveau commit, pour que les fils de revue et la CI restent attachés.
 
@@ -44,8 +46,8 @@ commandes, conventions) sont dans son `CLAUDE.md` ; en cas d'écart, le dépôt 
 
 - Un sujet par PR, liée à son issue (`Closes #42`) quand il y en a une. Un travail sans issue
   l'indique : « sans issue ».
-- Titre au format Conventional Commits : il devient le message du commit de squash, et la
-  description en devient le corps.
+- Titre au format Conventional Commits, sans espace avant les deux-points (`feat(api): …`) : il
+  devient le message du commit de squash, et la description en devient le corps.
 - Avant d'ouvrir la PR :
   1. Contrôles du dépôt au vert (formatage, lint, typage, tests), en entier et pas seulement sur
      les fichiers touchés : `npm run check` quand le dépôt le fournit, sinon ceux que donne son README.
@@ -60,8 +62,8 @@ commandes, conventions) sont dans son `CLAUDE.md` ; en cas d'écart, le dépôt 
   webhook, authentification, droits, accès aux données, fichiers reçus, secrets, toute entrée venue
   de l'extérieur. L'agent en juge ; s'il ne la lance pas, il le justifie dans la PR.
 - Après l'ouverture, CodeRabbit relit la PR. Chaque remarque reçoit une réponse dans son fil : le
-  commit qui la corrige, ou la raison de l'écarter. Trois tours au plus ; ce qui reste est tranché
-  par un humain.
+  commit qui la corrige, ou la raison de l'écarter. Le fil est ensuite résolu. Trois tours au plus ;
+  ce qui reste est tranché par un humain.
 - Avant le merge : CI au vert, revues traitées, relecture humaine si le risque l'exige.
 - Merge en squash uniquement ; la branche est supprimée au merge. Un agent IA ne fusionne jamais une
   PR : un humain le fait.
