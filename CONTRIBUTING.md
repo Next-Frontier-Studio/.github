@@ -30,13 +30,15 @@ commandes, conventions) sont dans son `CLAUDE.md` ; en cas d'écart, le dépôt 
 - Installation locale : voir le README du dépôt. `npm install` installe aussi les hooks pre-commit
   (secretlint, puis formatage, lint, typage et tests liés).
 
-## Branches et commits
+## Branches, commits et code
 
 - `main` ne reçoit que des PR : aucun push direct.
 - Une branche courte par changement, préfixée par son type : `feat/recherche-fournisseurs`,
   `fix/connexion-google`, `docs/readme`.
 - Commits au format [Conventional Commits](https://www.conventionalcommits.org/fr/) (`feat:`, `fix:`,
   `chore:`…). La version en dépend.
+- Commentaires de code au strict minimum : seulement une information vitale à la lecture, que le code
+  ne peut pas dire lui-même.
 - L'historique d'une PR poussée ne se réécrit pas : ni `--amend`, ni `--force`. Une correction est un
   nouveau commit, pour que les fils de revue et la CI restent attachés.
 
