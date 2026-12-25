@@ -119,8 +119,9 @@ dehors y part.
 - Actions GitHub verrouillées par le lockfile `.github/workflows/actions.lock`
   ([format GitHub](https://github.com/github/actions-lockfile)), qui fige chaque version résolue,
   dépendances transitives comprises.
-- Renovate propose les mises à jour des dépendances, avec le preset commun de l'organisation ;
-  une montée de version majeure se lit avant d'être fusionnée.
+- Renovate propose les mises à jour des dépendances, avec le preset commun de l'organisation. Ce qu'il
+  fusionne seul, ce qu'un humain relit, et comment ajouter une exception :
+  [règles Renovate](https://github.com/Next-Frontier-Studio/github-workflows/blob/main/docs/renovate.md).
 - Jamais de secret dans le dépôt, les tests, les captures ou les issues. Une nouvelle variable va
   dans `.env.example`, sans valeur. Un secret partagé par plusieurs dépôts se déclare une fois, au
   niveau de l'organisation.
